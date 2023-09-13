@@ -12,7 +12,7 @@ public static void main(String[] args) {
         int hour = offsetDateTime.getHour();
         ZoneOffset offset = offsetDateTime.getOffset();
 
-        String inputDateTime = "2023-09-12T14:30:00+03:00";
+        String dateTime = "2023-09-12T14:30:00+03:00";
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ssXXX");
         OffsetDateTime parsedDateTime = OffsetDateTime.parse(inputDateTime, formatter);
 
