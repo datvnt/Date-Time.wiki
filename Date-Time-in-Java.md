@@ -4,6 +4,11 @@
 * Scheduling
 * Financial Applications
 ## OffsetDateTime
+* Methods
+1. OffsetDateTime.now()
+2. OffsetDateTime.now(ZoneId zone)
+
+* Example code:
 ```java
 public static void main(String[] args) {
         OffsetDateTime offsetDateTime = OffsetDateTime.now();
@@ -31,6 +36,7 @@ public static void main(String[] args) {
 ```
 
 ## Calendar
+* Example code:
 ```java
 public static void main(String[] args) {
         
@@ -46,6 +52,7 @@ public static void main(String[] args) {
     }
 ```
 * Methods:
+* Example code:
 ```java
 public static void main(String[] args) {
         Calendar calendar = Calendar.getInstance();
@@ -73,6 +80,8 @@ public static void main(String[] args) {
 ```
 ## LocalDate and LocalTime
 * LocalDate
+
+* Example code:
 ```java
 public static void main(String[] args) {
         LocalDate currentDate = LocalDate.now();
@@ -98,6 +107,7 @@ public static void main(String[] args) {
 ```
 > Basic standard formats: ISO_DATE("2023-09-12"), BASIC_ISO_DATE("20230912");
 * LocalTime
+* Example code:
 ```java
 public static void main(String[] args) {
         LocalTime specificTime = LocalTime.of(14, 30);
@@ -127,6 +137,7 @@ public static void main(String[] args) {
 ```
 Basic standard formats: ISO_LOCAL_TIME("14:30:00"), ISO_TIME(""), ISO_LOCAL_TIME_WITH_MILLIS("14:30:00.000"), ISO_LOCAL_TIME_WITH_SECONDS("14:30:00"), ISO_OFFSET_TIME("14:30:00+03:00"), ISO_TIME_NO_SECONDS("14:30")
 ## LocalDateTime
+* Example code:
 ```java
 public class LocalDateTimeExample {
     public static void main(String[] args) {
@@ -152,6 +163,7 @@ public class LocalDateTimeExample {
 ```
 > Basic standard formats: ISO_DATE_TIME("2023-09-12T14:30:00"), BASIC_ISO_DATE_TIME("20230912T143000")
 ## ZonedDateTime
+* Example code:
 ```java
 
 public static void main(String[] args) {
@@ -179,6 +191,7 @@ public static void main(String[] args) {
 > basic standard formats: ISO_ZONED_DATE_TIME("2023-09-12T14:30:00+03:00[Europe/Istanbul]")
 ## How to define system default timezone
 > Get default zoneId:
+* Example code:
 ```java
 public class DefaultTimeZoneExample {
     public static void main(String[] args) {
@@ -188,6 +201,7 @@ public class DefaultTimeZoneExample {
 ```
 > Set default zoneId:
 ## ZoneId list
+* Example code:
 ```java
 
 ZoneId.getAvailableZoneIds();
