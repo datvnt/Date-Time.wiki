@@ -19,6 +19,14 @@ public static void main(String[] args) {
         OffsetDateTime offsetDateTime = OffsetDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ssXXX");
         String formattedDateTime = offsetDateTime.format(formatter);
+
+        OffsetDateTime dateTime1 = OffsetDateTime.now();
+        OffsetDateTime dateTime2 = OffsetDateTime.now().plusHours(1);
+
+        boolean isEqual = dateTime1.isEqual(dateTime2);
+        boolean isBefore = dateTime1.isBefore(dateTime2);
+        boolean isAfter = dateTime1.isAfter(dateTime2);
+
     }
 ```
 
