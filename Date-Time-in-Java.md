@@ -16,7 +16,7 @@ public static void main(String[] args) {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ssXXX");
         OffsetDateTime parsedDateTime = OffsetDateTime.parse(inputDateTime, formatter);
 
-        OffsetDateTime offsetDateTime = OffsetDateTime.of(2023, 9, 12, 14, 30, 0, 0, ZoneOffset.UTC);
+        OffsetDateTime offsetDateTime = OffsetDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ssXXX");
         String formattedDateTime = offsetDateTime.format(formatter);
     }
