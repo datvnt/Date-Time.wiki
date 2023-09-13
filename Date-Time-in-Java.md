@@ -4,6 +4,23 @@
 * Scheduling
 * Financial Applications
 ## OffsetDateTime
+```java
+public static void main(String[] args) {
+        OffsetDateTime offsetDateTime = OffsetDateTime.now();
+
+        int year = offsetDateTime.getYear();
+        int hour = offsetDateTime.getHour();
+        ZoneOffset offset = offsetDateTime.getOffset();
+
+        String inputDateTime = "2023-09-12T14:30:00+03:00";
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ssXXX");
+        OffsetDateTime parsedDateTime = OffsetDateTime.parse(inputDateTime, formatter);
+
+        OffsetDateTime offsetDateTime = OffsetDateTime.of(2023, 9, 12, 14, 30, 0, 0, ZoneOffset.UTC);
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ssXXX");
+        String formattedDateTime = offsetDateTime.format(formatter);
+    }
+```
 
 ## Calendar
 ```java
@@ -100,7 +117,7 @@ public static void main(String[] args) {
 
     }
 ```
-Basic standard formats: 
+Basic standard formats: ISO_LOCAL_TIME("14:30:00"), ISO_TIME(""), ISO_LOCAL_TIME_WITH_MILLIS("14:30:00.000"), ISO_LOCAL_TIME_WITH_SECONDS("14:30:00"), ISO_OFFSET_TIME("14:30:00+03:00"), ISO_TIME_NO_SECONDS("14:30")
 ## LocalDateTime
 ```java
 public class LocalDateTimeExample {
@@ -153,4 +170,18 @@ public static void main(String[] args) {
 ```
 > basic standard formats: ISO_ZONED_DATE_TIME("2023-09-12T14:30:00+03:00[Europe/Istanbul]")
 ## How to define system default timezone
+> Get default zoneId:
+```java
+public class DefaultTimeZoneExample {
+    public static void main(String[] args) {
+        ZoneId defaultZoneId = ZoneId.systemDefault();
+    }
+}
+```
+> Set default zoneId:
 ## ZoneId list
+```java
+
+ZoneId.getAvailableZoneIds();
+
+```
