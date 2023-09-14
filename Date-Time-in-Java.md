@@ -215,7 +215,7 @@ public static void main(String[] args) {
 
 ```
 > basic standard formats: ISO_ZONED_DATE_TIME("2023-09-12T14:30:00+03:00[Europe/Istanbul]")
-## How to define system default timezone
+## Default timezone
 > Get default zoneId:
 * Example code:
 ```java
