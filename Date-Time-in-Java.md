@@ -4,11 +4,22 @@
 * Scheduling
 * Financial Applications
 ## OffsetDateTime
-* Methods
-1. OffsetDateTime.now()
-2. OffsetDateTime.now(ZoneId zone)
-
-* Example code:
+1. What is OffsetDateTime?
+*  A date-time with an offset from UTC/Greenwich in the ISO-8601 calendar system, such as 2023-12-03T10:15:30+01:00.
+* OffsetDateTime is an immutable representation of a date-time with an offset. This class stores all date and time fields, to a precision of nanoseconds, as well as the offset from UTC/Greenwich. For example, the value "2nd October 2023 at 13:45.30.123456789 +02:00" can be stored in an OffsetDateTime.
+2. What is ZoneOffset?
+* It represents the time zone offset from Coordinated Universal Time (UTC) or Greenwich Mean Time (GMT).
+* ZoneOffset is crucial for dealing with time zones
+3. Method Summary
+* OffsetDateTime.now()
+* OffsetDateTime.now(ZoneId zone)
+* OffsetDateTime.of(int year, int month, int dayOfMonth, int hour, int minute, int second, int nanoOfSecond, ZoneOffset offset)
+* OffsetDateTime.compareTo(OffsetDateTime other)
+* OffsetDateTime.plusDays(long days)
+* OffsetDateTime.plusHours(long hours)
+* OffsetDateTime.plusMinutes(long minutes)
+* OffsetDateTime.plusMonths(long months)
+3. Example code:
 ```java
 public static void main(String[] args) {
         OffsetDateTime offsetDateTime = OffsetDateTime.now();
@@ -35,157 +46,186 @@ public static void main(String[] args) {
     }
 ```
 
-## Calendar
-* Example code:
+## Date
+1. What is Date?
+* The Date class is a fundamental part of Java's date and time handling.
+* It is part of the java.util package.
+* Represents a specific point in time.
+2. Method Summary:
+* Date.getInstance();
+* New DATE
+* Date.compareTo(Instant otherInstant)
+* Date.equals(Object otherInstant)
+
+3. Example code:
 ```java
 public static void main(String[] args) {
-        
-        Calendar calendar = Calendar.getInstance();
-       
-        int year = calendar.get(Calendar.YEAR);
-        int month = calendar.get(Calendar.MONTH) + 1;
-        int day = calendar.get(Calendar.DAY_OF_MONTH);
-        int hour = calendar.get(Calendar.HOUR_OF_DAY);
-        int minute = calendar.get(Calendar.MINUTE);
-        int second = calendar.get(Calendar.SECOND);
- 
+    Date currentDate = new Date();
+
+    SimpleDateFormat sdf = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss");
+    String formattedDate = sdf.format(currentDate);
+
+    String dateString = "13-09-2023 14:30:00";
+    try {
+      Date parsedDate = sdf.parse(dateString);
+      System.out.println("Parsed Date: " + parsedDate);
+    } catch (Exception e) {
+      System.err.println("Error parsing date: " + e.getMessage());
     }
+
+    Date date1 = new Date();
+    Date date2 = new Date(currentDate.getTime() + 3600000);
+    boolean isEqual = date1.equals(date2);
+    int result = date1.compareTo(date2);
+
+    long millisecondsToAdd = 86400000;
+    long newTime = currentDate.getTime() + millisecondsToAdd;
+    currentDate.setTime(newTime);
+
+    currentDate.setYear(123);
+    currentDate.setMonth(0);
+    currentDate.setDate(1);
+    currentDate.setHours(12);
+    currentDate.setMinutes(0);
+    currentDate.setSeconds(0);
+  }
+    
 ```
-* Methods:
-* Example code:
+4. Recommendation
+* For new projects or applications, use the java.time package (LocalDate, LocalTime, Instant, etc.) for modern, thread-safe, and comprehensive date and time handling.
+
+## LocalDate
+1. What is LocalDate?
+* LocalDate is a part of the java.time package introduced in Java 8.
+* Represents a date without a time component.
+* Offers modern and comprehensive date handling capabilities.
+2. Methods Summary:
+* LocalDate.now()
+* LocalDate.now(ZoneId zone)
+* LocalDate.of(int year, int month, int dayOfMonth)
+* LocalDate.minusDays(long daysToSubtract)
+* LocalDate.minusMonths(long monthsToSubtract)
+3. Example code:
 ```java
 public static void main(String[] args) {
-        Calendar calendar = Calendar.getInstance();
+         public static void main(String[] args) {
+    LocalDate currentDate = LocalDate.now();
 
-        calendar.add(Calendar.DAY_OF_MONTH, 5);
+    LocalDate currentDate = LocalDate.of(2023, 21, 13);
 
-        calendar.add(Calendar.HOUR_OF_DAY, -2);
+    LocalDate futureDate = currentDate.plusDays(7);
+    LocalDate pastDate = currentDate.minusDays(30);
 
-        Calendar otherCalendar = Calendar.getInstance();
-        otherCalendar.set(2023, Calendar.AUGUST, 31); 
+    long daysDifference = specificDate.until(currentDate, ChronoUnit.DAYS);
 
-        int comparison = calendar.compareTo(otherCalendar);
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+    String formattedDate = currentDate.format(formatter);
 
-        if (comparison < 0) {
-           
-        } else if (comparison > 0) {
-           
-        } else {
-           
-        }
+    String dateString = "2023-09-13";
 
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-        String formattedDate = sdf.format(calendar.getTime());
-    }
-```
-## LocalDate and LocalTime
-* LocalDate
+    String dateString2 = "2023-09-14";
 
-* Example code:
-```java
-public static void main(String[] args) {
-        LocalDate currentDate = LocalDate.now();
+    LocalDate parsedDate = LocalDate.parse(dateString);
+    LocalDate parsedDate2 = LocalDate.parse(dateString2);
 
-        LocalDate specificDate = LocalDate.of(2023, 9, 12);
-
-        int year = specificDate.getYear();
-        int month = specificDate.getMonthValue();
-        int day = specificDate.getDayOfMonth();
-
-        LocalDate futureDate = currentDate.plusDays(7);
-
-        LocalDate pastDate = currentDate.minusDays(15);
-
-        LocalDate specificDate = LocalDate.of(2023, 9, 12);
-        DateTimeFormatter customFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        String formattedDate = specificDate.format(customFormatter);
-
-        String dateString = "2023-09-12";
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-        LocalDate parsedDate = LocalDate.parse(dateString, formatter);
+  }
     }
 ```
 > Basic standard formats: ISO_DATE("2023-09-12"), BASIC_ISO_DATE("20230912");
-* LocalTime
-* Example code:
+## LocalTime
+1. what is LocalTime?
+* LocalTime is a part of the java.time package introduced in Java 8.
+* Represents a time of day without a date component.
+* Provides modern and comprehensive time handling capabilities.
+2. Methods Summary:
+* LocalTime.now()
+* LocalTime.now(ZoneId zone)
+* LocalTime.of(int hour, int minute)
+* LocalTime.plusHours(long hoursToAdd)
+* LocalTime.plusMinutes(long minutesToAdd)
+3. Example code:
 ```java
 public static void main(String[] args) {
-        LocalTime specificTime = LocalTime.of(14, 30);
+    LocalTime currentTime = LocalTime.now();
+    LocalTime specificTime = LocalTime.of(14, 30);
 
-        int hour = specificTime.getHour();
-        int minute = specificTime.getMinute();
+    String timeString = "14:30:00";
+    String timeString2 = "16:40:20";
+    LocalTime parsedTime = LocalTime.parse(timeString);
+    LocalTime parsedTime2 = LocalTime.parse(timeString2);
 
-        LocalTime modifiedTime = specificTime.plusHours(2).plusMinutes(15);
+    LocalTime futureTime = currentTime.plusHours(2).plusMinutes(15);
+    LocalTime pastTime = currentTime.minusSeconds(30);
 
-        int comparison = specificTime.compareTo(modifiedTime);
-        if (comparison < 0) {
-            
-        } else if (comparison > 0) {
-            
-        } else {
-            
-        }
-
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm");
-        String formattedTime = specificTime.format(formatter);
-
-        String timeString = "14:30:45";
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm:ss");
-        LocalTime parsedTime = LocalTime.parse(timeString, formatter);
-
-    }
+    Duration duration = Duration.between(parsedTime, parsedTime2);
+    System.out.println(duration);
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm:ss");
+    
+    String formattedTime = currentTime.format(formatter);
+  }
 ```
-Basic standard formats: ISO_LOCAL_TIME("14:30:00"), ISO_TIME(""), ISO_LOCAL_TIME_WITH_MILLIS("14:30:00.000"), ISO_LOCAL_TIME_WITH_SECONDS("14:30:00"), ISO_OFFSET_TIME("14:30:00+03:00"), ISO_TIME_NO_SECONDS("14:30")
+
 ## LocalDateTime
-* Example code:
+1. What is LocalDateTime?
+* LocalDateTime is part of the java.time package introduced in Java 8.
+* Represents a date and time without time zone information.
+* Offers modern and comprehensive date and time handling capabilities.
+2. Methods Summary:
+* LocalDateTime.now()
+* LocalDateTime.now(ZoneId zone)
+* LocalDateTime.of(int year, int month, int dayOfMonth, int hour, int minute)
+* LocalDateTime.minusDays(long days)
+* LocalDateTime.minusHours(long hours)
+3. Example code:
 ```java
-public class LocalDateTimeExample {
-    public static void main(String[] args) {
-        LocalDateTime specificDateTime = LocalDateTime.of(2023, Month.SEPTEMBER, 12, 14, 30);
-
-        LocalDateTime modifiedDateTime = specificDateTime.plusYears(3).plusMonths(2);
-        System.out.println("Modified DateTime: " + modifiedDateTime);
-
-        if (specificDateTime.isBefore(modifiedDateTime)) {
-            
-        } else if (specificDateTime.isAfter(modifiedDateTime)) {
-            
-        } else {
-            
-        }
-
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-        String formattedDateTime = specificDateTime.format(formatter);
-
-        String dateTimeString = "2023-09-12 14:30:00";
-        LocalDateTime parsedDateTime = LocalDateTime.parse(dateTimeString, formatter);
-    }
-```
-> Basic standard formats: ISO_DATE_TIME("2023-09-12T14:30:00"), BASIC_ISO_DATE_TIME("20230912T143000")
-## ZonedDateTime
-* Example code:
-```java
-
 public static void main(String[] args) {
-        ZoneId zoneId = ZoneId.of("America/New_York");
-        LocalDateTime localDateTime = LocalDateTime.of(2023, Month.SEPTEMBER, 12, 14, 30);
-        ZonedDateTime specificZonedDateTime = ZonedDateTime.of(localDateTime, zoneId);
+    LocalDateTime currentDateTime = LocalDateTime.now();
 
-        ZonedDateTime otherZonedDateTime = ZonedDateTime.of(localDateTime.plusHours(3), zoneId);
-        if (specificZonedDateTime.isBefore(otherZonedDateTime)) {
-            
-        } else if (specificZonedDateTime.isAfter(otherZonedDateTime)) {
-            
-        } else {
-            
-        }
+    LocalDateTime specificDateTime = LocalDateTime.of(2023, Month.SEPTEMBER, 13, 14, 30);
 
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ssXXX");
-        String formattedZonedDateTime = specificZonedDateTime.format(formatter);
+    LocalDateTime futureDateTime = currentDateTime.plusHours(2).plusMinutes(15);
+    LocalDateTime pastDateTime = currentDateTime.minusDays(7);
 
-        String dateTimeString = "2023-09-12 14:30:00-04:00[America/New_York]";
-        ZonedDateTime parsedZonedDateTime = ZonedDateTime.parse(dateTimeString, formatter);
-    }
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+    String formattedDateTime = currentDateTime.format(formatter);
+
+    String dateTimeString = "2023-09-13 14:30:00";
+    LocalDateTime parsedDateTime = LocalDateTime.parse(dateTimeString, formatter);
+
+  }
+```
+## ZonedDateTime
+1. What is ZonedDateTime?
+* ZonedDateTime is a class introduced in Java 8 as part of the java.time package.
+* It represents a date and time with time zone information.
+* Enables precise handling of time across different time zones.
+2. Methods summary:
+* ZonedDateTime.now()
+* ZonedDateTime.now(ZoneId zone)
+* ZonedDateTime.of(int year, int month, int dayOfMonth, int hour, int minute, int second, int nanoOfSecond, ZoneId zone)
+* ZonedDateTime.parse(CharSequence text, DateTimeFormatter formatter)
+* ZonedDateTime.minusMinutes(long minutes)
+* ZonedDateTime.minusMonths(long months)
+3. Example code:
+```java
+  public static void main(String[] args) {
+    ZoneId zoneId = ZoneId.of("America/New_York");
+    ZonedDateTime currentDateTime = ZonedDateTime.now(zoneId);
+
+    ZonedDateTime specificDateTime = ZonedDateTime.of(2023, 9, 13, 14, 30, 0, 0, ZoneId.of("Europe/Berlin"));
+
+    ZoneId targetZoneId = ZoneId.of("Asia/Tokyo");
+    ZonedDateTime tokyoTime = currentDateTime.withZoneSameInstant(targetZoneId);
+
+    ZonedDateTime futureDateTime = currentDateTime.plusHours(2).plusMinutes(15);
+    ZonedDateTime pastDateTime = currentDateTime.minusDays(7);
+
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss z");
+    String formattedDateTime = currentDateTime.format(formatter);
+
+    String dateTimeString = "2023-09-13T14:30:00+02:00[Europe/Berlin]";
+    ZonedDateTime parsedDateTime = ZonedDateTime.parse(dateTimeString, formatter);
+  }
 
 ```
 > basic standard formats: ISO_ZONED_DATE_TIME("2023-09-12T14:30:00+03:00[Europe/Istanbul]")
