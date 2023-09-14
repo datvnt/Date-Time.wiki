@@ -61,14 +61,6 @@ public static void main(String[] args) {
     SimpleDateFormat sdf = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss");
     String formattedDate = sdf.format(currentDate);
 
-    String dateString = "13-09-2023 14:30:00";
-    try {
-      Date parsedDate = sdf.parse(dateString);
-      System.out.println("Parsed Date: " + parsedDate);
-    } catch (Exception e) {
-      System.err.println("Error parsing date: " + e.getMessage());
-    }
-
     Date date1 = new Date();
     Date date2 = new Date(currentDate.getTime() + 3600000);
     boolean isEqual = date1.equals(date2);
