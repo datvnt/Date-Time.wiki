@@ -116,8 +116,6 @@ public static void main(String[] args) {
     LocalDate futureDate = currentDate.plusDays(7);
     LocalDate pastDate = currentDate.minusDays(30);
 
-    long daysDifference = specificDate.until(currentDate, ChronoUnit.DAYS);
-
     DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
     String formattedDate = currentDate.format(formatter);
 
