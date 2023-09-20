@@ -269,6 +269,15 @@ ZoneId.getAvailableZoneIds();
     String formattedDate = dateFormat.format(calendar.getTime());
 
     int dayOfWeek = calendar.get(Calendar.DAY_OF_WEEK);
+
+    startCalendar.set(2023, Calendar.SEPTEMBER, 19, 10, 0);
+    endCalendar.set(2023, Calendar.SEPTEMBER, 19, 13, 0);
+
+    long start = startCalendar.getTimeInMillis();
+    long end = endCalendar.getTimeInMillis();
+
+    long duration = end - start;
+
   }
 ```
 
