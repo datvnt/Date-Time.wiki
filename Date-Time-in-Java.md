@@ -1,4 +1,27 @@
 ## Why Date/Time?
+## TimeZone
+1. What is a Timezone?
+* A timezone is a region of the Earth where the same standard time is used.
+* Timezones represent geographical regions with a consistent time offset from Coordinated Universal Time (UTC).
+* Each timezone typically has a unique ID, such as "America/New_York" or "Europe/London."
+2. Timezone in java.
+* Java provides extensive support for handling timezones through the java.util.TimeZone class.
+* The class allows you to work with timezones, get timezone offsets.
+3. Timezone IDs:
+* Timezones in Java are identified by their unique IDs, like "Asia/Tokyo" or "Pacific/Honolulu."
+* These IDs are used to specify a particular timezone when working with dates and times.
+4. Setting the Default Timezone:
+* TimeZone.setDefault(TimeZone timezone) to set the default timezone.
+* It's important to set the default timezone when your application starts to ensure consistent behavior.
+```java
+  public static void main(String[] args) {
+
+    ZoneId zoneId = ZoneId.of("Asia/Ho_Chi_Minh");
+    TimeZone.setDefault(TimeZone.getTimeZone(zoneId));
+
+    TimeZone.setDefault(TimeZone.getTimeZone("Asia/Ho_Chi_Minh"));
+  }
+```
 ## OffsetDateTime
 1. What is OffsetDateTime?
 *  A date-time with an offset from UTC/Greenwich in the ISO-8601 calendar system, such as 2023-12-03T10:15:30+01:00.
@@ -283,29 +306,7 @@ ZoneId.getAvailableZoneIds();
 
 
 
-## TimeZone
-1. What is a Timezone?
-* A timezone is a region of the Earth where the same standard time is used.
-* Timezones represent geographical regions with a consistent time offset from Coordinated Universal Time (UTC).
-* Each timezone typically has a unique ID, such as "America/New_York" or "Europe/London."
-2. Timezone in java.
-* Java provides extensive support for handling timezones through the java.util.TimeZone class.
-* The class allows you to work with timezones, get timezone offsets.
-3. Timezone IDs:
-* Timezones in Java are identified by their unique IDs, like "Asia/Tokyo" or "Pacific/Honolulu."
-* These IDs are used to specify a particular timezone when working with dates and times.
-4. Setting the Default Timezone:
-* TimeZone.setDefault(TimeZone timezone) to set the default timezone.
-* It's important to set the default timezone when your application starts to ensure consistent behavior.
-```java
-  public static void main(String[] args) {
 
-    ZoneId zoneId = ZoneId.of("Asia/Ho_Chi_Minh");
-    TimeZone.setDefault(TimeZone.getTimeZone(zoneId));
-
-    TimeZone.setDefault(TimeZone.getTimeZone("Asia/Ho_Chi_Minh"));
-  }
-```
 5. Getting the Default Timezone:
 * Retrieve the default timezone for the system using TimeZone.getDefault().
 * This default timezone is crucial for many date and time operations in Java.
@@ -334,6 +335,3 @@ ZoneId.getAvailableZoneIds();
       TimeZone.setDefault(TimeZone.getDefault());
     }
 ```
-6. Best Practices:
-* Always use standard timezone IDs (e.g., "America/New_York")
-* Consider using Java 8's ZoneId class for more modern timezone handling.
