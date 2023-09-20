@@ -8,6 +8,12 @@
 2. Timezone IDs:
 * Timezones in Java are identified by their unique IDs, like "Asia/Tokyo" or "Pacific/Honolulu."
 * These IDs are used to specify a particular timezone when working with dates and times.
+3. Methods summary:
+* getDefault()
+* getTimeZone(String ID)
+* getAvailableIDs()
+* getDisplayName()
+* getRawOffset()
 3. Setting the Default Timezone:
 * TimeZone.setDefault(TimeZone timezone) to set the default timezone.
 * It's important to set the default timezone when your application starts to ensure consistent behavior.
