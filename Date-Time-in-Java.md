@@ -5,13 +5,10 @@
 * A timezone is a region of the Earth where the same standard time is used.
 * Timezones represent geographical regions with a consistent time offset from Coordinated Universal Time (UTC).
 * Each timezone typically has a unique ID, such as "America/New_York" or "Europe/London."
-2. Timezone in java.
-* Java provides extensive support for handling timezones through the java.util.TimeZone class.
-* The class allows you to work with timezones, get timezone offsets.
-3. Timezone IDs:
+2. Timezone IDs:
 * Timezones in Java are identified by their unique IDs, like "Asia/Tokyo" or "Pacific/Honolulu."
 * These IDs are used to specify a particular timezone when working with dates and times.
-4. Setting the Default Timezone:
+3. Setting the Default Timezone:
 * TimeZone.setDefault(TimeZone timezone) to set the default timezone.
 * It's important to set the default timezone when your application starts to ensure consistent behavior.
 ```java
