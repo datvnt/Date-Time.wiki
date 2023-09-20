@@ -238,52 +238,6 @@ ZoneId.getAvailableZoneIds();
 ```
 
 
-
-
-## Calendar
-1. What is Calendar:
-* The java.util.Calendar class in Java provides a powerful set of features for working with dates and times.
-* The Calendar class is an abstract class that provides methods for converting between a specific instant in time and a set of calendar fields such as YEAR, MONTH, DAY_OF_MONTH, HOUR, and so on, and for manipulating the calendar fields, such as getting the date of the next week.
-* It's a part of the standard Java library, introduced in Java 1.1.
-* The Calendar class allows you to manipulate dates, perform date calculations, and format dates according to various locales and time 
-2. Methods summary:
-* Calendar.getInstance();
-* Calendar.getInstance(TimeZone zone);
-* Calendar.getTime()
-* Calendar.getTimeZone();
-* compareTo();
-3. Example code:
-```java
-  public static void main(String[] args) {
-    Calendar calendar = Calendar.getInstance();
-
-    calendar.set(Calendar.YEAR, 2023);
-    calendar.set(Calendar.MONTH, Calendar.SEPTEMBER); 
-    calendar.set(Calendar.DAY_OF_MONTH, 19);
-    calendar.set(Calendar.HOUR_OF_DAY, 15);
-    calendar.set(Calendar.MINUTE, 30);
-    calendar.set(Calendar.SECOND, 0);
-    calendar.set(Calendar.MILLISECOND, 0);
-
-    calendar.add(Calendar.DAY_OF_MONTH, 7); 
-    calendar.add(Calendar.MONTH, -1); 
-
-    SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-    String formattedDate = dateFormat.format(calendar.getTime());
-
-    int dayOfWeek = calendar.get(Calendar.DAY_OF_WEEK);
-
-    startCalendar.set(2023, Calendar.SEPTEMBER, 19, 10, 0);
-    endCalendar.set(2023, Calendar.SEPTEMBER, 19, 13, 0);
-
-    long start = startCalendar.getTimeInMillis();
-    long end = endCalendar.getTimeInMillis();
-
-    long duration = end - start;
-
-  }
-```
-
 ## TimeZone
 1. What is a Timezone?
 * A timezone is a region of the Earth where the same standard time is used.
@@ -340,3 +294,49 @@ ZoneId.getAvailableZoneIds();
       TimeZone.setDefault(TimeZone.getDefault());
     }
 ```
+
+
+## Calendar
+1. What is Calendar:
+* The java.util.Calendar class in Java provides a powerful set of features for working with dates and times.
+* The Calendar class is an abstract class that provides methods for converting between a specific instant in time and a set of calendar fields such as YEAR, MONTH, DAY_OF_MONTH, HOUR, and so on, and for manipulating the calendar fields, such as getting the date of the next week.
+* It's a part of the standard Java library, introduced in Java 1.1.
+* The Calendar class allows you to manipulate dates, perform date calculations, and format dates according to various locales and time 
+2. Methods summary:
+* Calendar.getInstance();
+* Calendar.getInstance(TimeZone zone);
+* Calendar.getTime()
+* Calendar.getTimeZone();
+* compareTo();
+3. Example code:
+```java
+  public static void main(String[] args) {
+    Calendar calendar = Calendar.getInstance();
+
+    calendar.set(Calendar.YEAR, 2023);
+    calendar.set(Calendar.MONTH, Calendar.SEPTEMBER); 
+    calendar.set(Calendar.DAY_OF_MONTH, 19);
+    calendar.set(Calendar.HOUR_OF_DAY, 15);
+    calendar.set(Calendar.MINUTE, 30);
+    calendar.set(Calendar.SECOND, 0);
+    calendar.set(Calendar.MILLISECOND, 0);
+
+    calendar.add(Calendar.DAY_OF_MONTH, 7); 
+    calendar.add(Calendar.MONTH, -1); 
+
+    SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+    String formattedDate = dateFormat.format(calendar.getTime());
+
+    int dayOfWeek = calendar.get(Calendar.DAY_OF_WEEK);
+
+    startCalendar.set(2023, Calendar.SEPTEMBER, 19, 10, 0);
+    endCalendar.set(2023, Calendar.SEPTEMBER, 19, 13, 0);
+
+    long start = startCalendar.getTimeInMillis();
+    long end = endCalendar.getTimeInMillis();
+
+    long duration = end - start;
+
+  }
+```
+
