@@ -1,31 +1,6 @@
 ## Why Date/Time?
 
-## TimeZone
-1. What is a Timezone?
-* A timezone is a region of the Earth where the same standard time is used.
-* Timezones represent geographical regions with a consistent time offset from Coordinated Universal Time (UTC).
-* Each timezone typically has a unique ID, such as "America/New_York" or "Europe/London."
-2. Timezone IDs:
-* Timezones in Java are identified by their unique IDs, like "Asia/Tokyo" or "Pacific/Honolulu."
-* These IDs are used to specify a particular timezone when working with dates and times.
-3. Methods summary:
-* getDefault()
-* getTimeZone(String ID)
-* getAvailableIDs()
-* getDisplayName()
-* getRawOffset()
-3. Setting the Default Timezone:
-* TimeZone.setDefault(TimeZone timezone) to set the default timezone.
-* It's important to set the default timezone when your application starts to ensure consistent behavior.
-```java
-  public static void main(String[] args) {
 
-    ZoneId zoneId = ZoneId.of("Asia/Ho_Chi_Minh");
-    TimeZone.setDefault(TimeZone.getTimeZone(zoneId));
-
-    TimeZone.setDefault(TimeZone.getTimeZone("Asia/Ho_Chi_Minh"));
-  }
-```
 
 ## OffsetDateTime
 1. What is OffsetDateTime?
@@ -309,10 +284,35 @@ ZoneId.getAvailableZoneIds();
   }
 ```
 
+## TimeZone
+1. What is a Timezone?
+* A timezone is a region of the Earth where the same standard time is used.
+* Timezones represent geographical regions with a consistent time offset from Coordinated Universal Time (UTC).
+* Each timezone typically has a unique ID, such as "America/New_York" or "Europe/London."
+2. Timezone IDs:
+* Timezones in Java are identified by their unique IDs, like "Asia/Tokyo" or "Pacific/Honolulu."
+* These IDs are used to specify a particular timezone when working with dates and times.
+3. Methods summary:
+* getDefault()
+* getTimeZone(String ID)
+* getAvailableIDs()
+* getDisplayName()
+* getRawOffset()
+3. Setting the Default Timezone:
+* TimeZone.setDefault(TimeZone timezone) to set the default timezone.
+* It's important to set the default timezone when your application starts to ensure consistent behavior.
+```java
+  public static void main(String[] args) {
+
+    ZoneId zoneId = ZoneId.of("Asia/Ho_Chi_Minh");
+    TimeZone.setDefault(TimeZone.getTimeZone(zoneId));
+
+    TimeZone.setDefault(TimeZone.getTimeZone("Asia/Ho_Chi_Minh"));
+  }
+```
 
 
-
-5. Getting the Default Timezone:
+4. Getting the Default Timezone:
 * Retrieve the default timezone for the system using TimeZone.getDefault().
 * This default timezone is crucial for many date and time operations in Java.
 * Raw offset.
@@ -330,7 +330,7 @@ ZoneId.getAvailableZoneIds();
     System.out.println(TimeZone.getDefault().getRawOffset());
   }
 ```
-6. Exceptions
+5. Exceptions
 * When setting the default timezone, it's essential to handle exceptions, especially if the provided timezone ID is invalid.
 ```java
     try {
